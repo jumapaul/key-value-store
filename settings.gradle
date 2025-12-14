@@ -1,0 +1,6 @@
+rootProject.name = 'KeyValueStoreDemo'
+include 'KeyStore'
+include 'grpc_server'
+include 'proto'
+include 'GrpcClient'
+

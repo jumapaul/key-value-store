@@ -1,0 +1,47 @@
+syntax = "proto3";
+package com.proto;
+
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+message StoreKey{
+  int32 key = 1;
+}
+
+message UserData{
+  string firstname = 1;
+  string lastname = 2;
+  int32 age = 3;
+  string email = 4;
+}
+
+message MetaData{
+  int32 version = 1;
+  google.protobuf.Timestamp timestamp = 2;
+  int32 originatingNodeId = 3;
+}
+
+message StoreData{
+  UserData userData = 1;
+  MetaData metaData = 2;
+}
+
+message Request{
+  StoreKey key = 1;
+  UserData userData = 2;
+}
+
+message BooleanResponse{
+  bool success = 1;
+}
+
+service KeyValueService{
+  rpc getValueByKey(StoreKey) returns(StoreData){}
+
+  rpc putValue(Request) returns (google.protobuf.Empty);
+
+  rpc deleteValue(StoreKey) returns(BooleanResponse);
+
+  rpc updateValue(Request) returns (StoreData);
+}

@@ -1,0 +1,7 @@
+server:
+  port: 8020
+grpc:
+  client:
+    grpc-client:
+      address: static://localhost:9000
+      negotiation-type: plaintext
